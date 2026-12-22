@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: notera-yatri04
+    runtime: docker
+    region: singapore
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NEON_DATABASE_URL
+        sync: false
+      - key: BIND_ADDRESS
+        value: "0.0.0.0"
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+        value: "0"
+      - key: SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT
+        value: "60000"
+      - key: SERVER_TOMCAT_THREADS_MAX
+        value: "32"

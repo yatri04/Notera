@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!pom.xml
+!index.html
+!web/
+!web/**
+!src/
+!src/**

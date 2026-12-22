@@ -35,6 +35,12 @@ Guest progress stays in local storage. Registration copies guest progress to the
 
 The browser obtains a CSRF token from GET /api/session. Registration, login and logout use POST /api/register, /api/login and /api/logout. GET and PUT /api/progress read and update the signed-in student's study state. Conflicting updates return 409. Credentials are stored as salted password hashes. Each session uses an HTTP-only cookie.
 
-## Deployment scope
+## Deploy on Render with Neon
 
-This is a local development build. The Windows launcher uses a dedicated loopback database and is for development only. For a public deployment use a hosted Java process, a separate least-privilege database user, HTTPS, SECURE_COOKIES=true and externally managed credentials. Account recovery, email verification and production abuse controls are not included.
+1. Create an isolated PostgreSQL database in [Neon](https://console.neon.tech/) near Singapore. Use a role that can create the Notera table in its own schema. Copy its PostgreSQL connection URI directly from the Connect dialog.
+2. Open [Deploy to Render](https://render.com/deploy?repo=https://github.com/yatri04/Notera). Review the free Docker web service in Singapore. Enter the URI in the secret field `NEON_DATABASE_URL`. Never commit it or paste it into a chat. The app uses password authentication, TLS certificate verification and channel binding.
+3. After Render reports a successful deploy, open `/healthz` on the assigned HTTPS domain. It should return `ok`. Register an account, save a topic, sign out and sign in again to check persistence.
+
+The image runs as a non-root user. Render provides the port and HTTPS endpoint. The Blueprint uses manual deploys so a future push does not publish automatically. The free service can sleep while idle. The health check does not keep Neon busy.
+
+The Windows launcher remains local-only. This version is for a small pilot. Password recovery, email verification and production abuse controls are not included. Use a unique password and export a progress backup from My library.

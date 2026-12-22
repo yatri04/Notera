@@ -33,7 +33,7 @@ class SecurityConfig {
     @Bean
     SecurityFilterChain security(HttpSecurity http) throws Exception {
         return http.authorizeHttpRequests(r -> r
-                    .requestMatchers("/", "/index.html", "/web/**", "/favicon.ico", "/error",
+                    .requestMatchers("/", "/index.html", "/web/**", "/favicon.ico", "/error", "/healthz",
                             "/api/session", "/api/register", "/api/login").permitAll()
                     .anyRequest().authenticated())
                 .formLogin(f -> f.loginProcessingUrl("/api/login")
