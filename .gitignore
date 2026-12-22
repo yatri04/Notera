@@ -1,0 +1,13 @@
+target/
+.local/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.iml
+*.log
+node_modules/
+*.class
+.DS_Store
+Thumbs.db
